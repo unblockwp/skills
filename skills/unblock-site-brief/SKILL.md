@@ -4,7 +4,7 @@ description: Plans a WordPress site before anything is built with Unblock. It in
 license: MIT
 compatibility: Works best with an MCP client connected to a WordPress site running Unblock 1.0 or later, and with access to the project's files. Without files, the kit is given in the reply.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Unblock site brief

@@ -4,7 +4,7 @@ description: Reviews the code quality of a WordPress site built with Unblock, th
 license: MIT
 compatibility: Requires an MCP client connected to a WordPress site running Unblock 1.0 or later; a read-only connection is enough. A browser tool is optional and used for console errors and failed requests.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Unblock code audit

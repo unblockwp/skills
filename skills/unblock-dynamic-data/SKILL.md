@@ -4,7 +4,7 @@ description: Connects pages and templates built with Unblock to WordPress data, 
 license: MIT
 compatibility: Requires an MCP client connected to a WordPress site running Unblock 1.0 or later.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Unblock dynamic data

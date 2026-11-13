@@ -4,7 +4,7 @@ description: Writes and rewrites the text of pages built with Unblock, through t
 license: MIT
 compatibility: Requires an MCP client connected to a WordPress site running Unblock 1.0 or later. A browser tool is optional and used to check how the text fits at phone width.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Unblock content

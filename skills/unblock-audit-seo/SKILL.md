@@ -4,7 +4,7 @@ description: Reviews how a WordPress site built with Unblock can be found and un
 license: MIT
 compatibility: Requires an MCP client connected to a WordPress site running Unblock 1.0 or later; a read-only connection is enough. A browser tool or a web fetch tool is needed to read the head of each page, the robots file and the sitemap.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Unblock SEO audit

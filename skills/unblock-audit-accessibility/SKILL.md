@@ -4,7 +4,7 @@ description: Reviews the accessibility of a WordPress site built with Unblock ag
 license: MIT
 compatibility: Requires an MCP client connected to a WordPress site running Unblock 1.0 or later; a read-only connection is enough. A browser tool (such as Chrome DevTools MCP) is needed for the keyboard, contrast and layout checks.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Unblock accessibility audit

@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.2.0 (unreleased)
+
+- Live writes: `live: true` passed when the user asked for the change or agreed to it, never for
+  one they did not ask for, as Unblock now words it; publishing with `live: true` on the user's
+  request; the brief's confirmation covers the live writes of its setup.
+- Fewer stops: the brief asks its confirmation and every open choice (SEO plugin, imagery,
+  references) in one question call, and the design system goes on to the first page without
+  waiting.
+- SEO plugins: SureRank, The SEO Framework and Slim SEO join the four others. The brief offers them
+  with what each lets the agent do (SureRank's abilities once its MCP is on, none for The SEO
+  Framework, Slim SEO's meta tags abilities). The SEO title and meta description are written with
+  `unblock/update-seo` the same way with the seven, and the SEO audit never takes SureRank's keyword
+  check of an Unblock page.
+
 ## 0.1.0 (2026-10-30)
 
 - First skills: `unblock-site-brief`, `unblock-design-system`, `unblock-build-page`,

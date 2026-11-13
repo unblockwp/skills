@@ -142,7 +142,8 @@ marker only with a fact the user or the brief gives.
 - The page's title or excerpt: `unblock-update-post`. Change a slug only if the user agrees: it
   breaks the links to the old address.
 - The SEO title and meta description: `unblock/get-seo` reads them, then `unblock/update-seo` writes
-  them (`execute-ability`), the same way with Yoast SEO, Rank Math, SEOPress and All in One SEO.
+  them (`execute-ability`), the same way with Yoast SEO, Rank Math, SEOPress, All in One SEO,
+  SureRank, The SEO Framework and Slim SEO.
   Plain text, or the plugin's variables (`%%sitename%%`, `#site_title`) when the user uses them; an
   empty string gives one back to the plugin's default. With no SEO plugin, these tools are absent:
   WordPress prints the page title and no description. With All in One SEO, write them before using

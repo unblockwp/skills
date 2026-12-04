@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 (unreleased)
+## 0.2.0 (2026-12-04)
 
 - Live writes: `live: true` passed when the user asked for the change or agreed to it, never for
   one they did not ask for, as Unblock now words it; publishing with `live: true` on the user's

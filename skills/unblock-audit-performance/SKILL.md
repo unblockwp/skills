@@ -2,7 +2,7 @@
 name: unblock-audit-performance
 description: Reviews the loading speed of a WordPress site built with Unblock against the Core Web Vitals (LCP, INP, CLS), with a browser trace and the Unblock MCP tools, and reports each finding with its measure, its cause and its fix. Review only, it changes nothing. Use it when the user asks why a page is slow, for a performance or Core Web Vitals audit, or for a check before launch.
 license: MIT
-compatibility: Requires an MCP client connected to a WordPress site running Unblock 1.0 or later; a read-only connection is enough. A browser tool that records performance traces (such as Chrome DevTools MCP) is needed for any measure.
+compatibility: Requires an MCP client connected to a WordPress site running Unblock 1.1 or later; a read-only connection is enough. A browser tool that records performance traces (such as Chrome DevTools MCP) is needed for any measure.
 metadata:
   version: "0.2.0"
 ---
@@ -92,7 +92,7 @@ Then each **finding**, the largest effect first:
 - **Severity:** Critical (a metric far over its target), High (a metric over its target), Medium (a
   metric close to its limit, or a large waste), Low (a small waste).
 - **Metric:** LCP, INP, CLS or TTFB, and the measure.
-- **Where:** the pages, the element or the request, the component by its `data-unbk-name`.
+- **Where:** the pages, the element or the request, the section by its `data-unbk-name`.
 - **Evidence:** what was found, and whether it was measured, observed or inferred.
 - **Fix:** what to change, and where (the block, the image, the CSS rule, the theme, the plugin, the
   hosting).

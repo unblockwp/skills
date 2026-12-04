@@ -24,7 +24,7 @@ person.
 
 - [ ] **[browser]** No task over 50 ms while the page loads, from block scripts or others.
 - [ ] **[browser]** Opening a menu, a tab or an accordion answers at once.
-- [ ] **[code]** Block scripts run only where their component is, and use native elements when HTML
+- [ ] **[code]** Block scripts run only where their block is, and use native elements when HTML
   can do the job.
 
 ## Images

@@ -2,7 +2,7 @@
 name: unblock-audit-seo
 description: Reviews how a WordPress site built with Unblock can be found and understood by search engines, through the Unblock MCP tools and an optional browser tool or web fetch. It covers titles, headings, indexing, links, images, structured data and content quality, and reports each finding with its evidence and its fix. Review only, it changes nothing. Use it when the user asks for an SEO audit, why a page does not show in search, or a check before launch.
 license: MIT
-compatibility: Requires an MCP client connected to a WordPress site running Unblock 1.0 or later; a read-only connection is enough. A browser tool or a web fetch tool is needed to read the head of each page, the robots file and the sitemap.
+compatibility: Requires an MCP client connected to a WordPress site running Unblock 1.1 or later; a read-only connection is enough. A browser tool or a web fetch tool is needed to read the head of each page, the robots file and the sitemap.
 metadata:
   version: "0.2.0"
 ---
@@ -95,7 +95,7 @@ Then each **finding**, the most severe first:
 - **Severity:** Critical (pages cannot be indexed or found), High (pages indexed but misunderstood or
   duplicated), Medium (a weaker result in search), Low (a polish).
 - **Topic:** indexing, titles, headings, links, images, structured data, content.
-- **Where:** the pages, the component by its `data-unbk-name` when it is in the content.
+- **Where:** the pages, the section by its `data-unbk-name` when it is in the content.
 - **Evidence:** what was found, and whether it was measured, observed or inferred.
 - **Fix:** what to change, and where (the block, the post's settings, the SEO plugin, the theme).
 - **Recheck:** how to confirm it, on the live page or in Search Console.

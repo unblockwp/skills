@@ -2,7 +2,7 @@
 name: unblock-dynamic-data
 description: Connects pages and templates built with Unblock to WordPress data, through the Unblock MCP tools. It covers lists of posts, products or custom post types, custom fields from ACF, Meta Box, Pods or JetEngine, terms, pagination, conditions and fallbacks, and the templates of a site (blog, archives, single posts, search). Use it when the user wants content that comes from the database instead of fixed text, a blog or archive layout, related posts, or a page fed by custom fields. Requires the Unblock MCP server.
 license: MIT
-compatibility: Requires an MCP client connected to a WordPress site running Unblock 1.0 or later.
+compatibility: Requires an MCP client connected to a WordPress site running Unblock 1.1 or later.
 metadata:
   version: "0.2.0"
 ---
@@ -18,7 +18,7 @@ expression gives an empty value, never an error message.
 1. Call `unblock-get-instructions` once per session if you have not yet, in the same turn as your
    first read. It lists the Twig Unblock supports, with its filters, functions and data providers.
    What it does not list does not exist here, even if Twig or Timber has it: no `{% else %}`, no
-   `include`, no macros, no `|e`.
+   macros, no `|e`.
 2. Know the data before writing:
    - The posts of each type and their values: `unblock-list-posts`, with `fields: ["meta"]` for the
      custom fields.
@@ -65,6 +65,7 @@ choices when it has one, after explaining the options in text. Ask open question
     `unblock/delete-template` brings the theme's version back.
 - Static content stays static: a grid of features, pricing cards or steps are HTML, not a
   `get_items` loop.
+- A list of posts stays a loop on a query, never a component placed by hand for each post.
 
 ## 2. Write the queries
 

@@ -2,7 +2,7 @@
 name: unblock-content
 description: Writes and rewrites the text of pages built with Unblock, through the Unblock MCP tools, in the site's voice. It covers headlines, body copy, buttons, form labels and messages, alt text, page titles and excerpts, and the SEO title and meta description through the site's SEO plugin. Use it when the user asks to write, rewrite, shorten, proofread or change the tone of a page or a section, or to fill the [To confirm] markers a build left. It changes text only, never the layout or the styles. Requires the Unblock MCP server.
 license: MIT
-compatibility: Requires an MCP client connected to a WordPress site running Unblock 1.0 or later. A browser tool is optional and used to check how the text fits at phone width.
+compatibility: Requires an MCP client connected to a WordPress site running Unblock 1.1 or later. A browser tool is optional and used to check how the text fits at phone width.
 metadata:
   version: "0.2.0"
 ---
@@ -138,6 +138,11 @@ marker only with a fact the user or the brief gives.
 
 - The text of a block: `unblock-update-block-content` with its `bid`. Keep the inline markup
   (`<strong>`, `<em>`, `<a href>`) and every Twig expression (`{{ … }}`) exactly as they are.
+- A component (`{% embed %}` in the page): on this page, its text is the values its embed passes
+  (`with`) and the blocks of its slots. Change a value with `unblock-replace-blocks` on the embed,
+  its tag sent with the new `with` and no `{% block %}`. A text written in the pattern itself shows
+  on every page that places it: change it there (`post_id` set to its `ref`) only when the user
+  wants it changed everywhere; otherwise tell them.
 - An attribute (`alt`, `aria-label`, `title`): `unblock-update-block-attributes`.
 - The page's title or excerpt: `unblock-update-post`. Change a slug only if the user agrees: it
   breaks the links to the old address.

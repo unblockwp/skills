@@ -41,3 +41,15 @@ Use the unblock-build-page skill.
 On the {page name} page, redo the {section name} section: {what is wrong with it}.
 It should {what it must do now}. Keep every other section as it is, and reuse the site's classes.
 ```
+
+## Turn a section into a component
+
+**Skill:** `unblock-build-page`. **You get:** one component of the site, placed on every page that
+shows the section, each page keeping its own text.
+
+```
+Use the unblock-build-page skill.
+The {section name} section is on {pages}. Make it one component: {what changes from page to page,
+such as the title, the text, the link} as props, {what each page fills, such as the buttons} as a
+slot. Place it on each of these pages with their current text, and show me the drafts.
+```

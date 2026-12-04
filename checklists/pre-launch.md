@@ -48,7 +48,7 @@ The four audits go deeper: `unblock-audit-accessibility`, `unblock-audit-perform
 ## Code
 
 - [ ] **[browser]** No console error, no 404, no mixed content.
-- [ ] **[code]** No raw color or size in component selectors: everything goes through the tokens.
+- [ ] **[code]** No raw color or size in class selectors: everything goes through the tokens.
 
 ## Site
 

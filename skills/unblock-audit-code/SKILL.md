@@ -2,7 +2,7 @@
 name: unblock-audit-code
 description: Reviews the code quality of a WordPress site built with Unblock, through the Unblock MCP tools and an optional browser tool. It covers semantic HTML, the design tokens and CSS selectors, scripts, Twig expressions, images and forms, and reports each finding with its evidence and its fix. Review only, it changes nothing. Use it when the user asks for a code review of a page or of the site's CSS, before handing a site over, or before launch.
 license: MIT
-compatibility: Requires an MCP client connected to a WordPress site running Unblock 1.0 or later; a read-only connection is enough. A browser tool is optional and used for console errors and failed requests.
+compatibility: Requires an MCP client connected to a WordPress site running Unblock 1.1 or later; a read-only connection is enough. A browser tool is optional and used for console errors and failed requests.
 metadata:
   version: "0.2.0"
 ---
@@ -39,7 +39,7 @@ Run [`references/checklist.md`](references/checklist.md). **[code]** items come 
 blocks and the rendered HTML, **[browser]** items need a browser tool, **[human]** items go to the
 "needs a person" list.
 
-To find raw values in the CSS, read the rules of the component selectors and list each color, size,
+To find raw values in the CSS, read the rules of the class selectors and list each color, size,
 space, radius or shadow written without `var()`. Report them by selector, with the token each one
 should use.
 
@@ -64,10 +64,11 @@ site, and what could not be checked.
 Then each **finding**, the most severe first:
 
 - **Severity:** Critical (broken output: a script error, an empty Twig value, content hidden without
-  scripts), High (a rule broken across the site: raw values, component-named tokens, a shared
+  scripts), High (a rule broken across the site: raw values, tokens named after an element, a shared
   selector changed for one page), Medium (a local break of the rules), Low (tidiness).
 - **Rule:** the rule of `unblock-get-instructions` or the checklist item.
-- **Where:** the pages, the component by its `data-unbk-name`, the selector.
+- **Where:** the pages, the section by its `data-unbk-name` or the component by its name, the
+  selector.
 - **Evidence:** what was found, and whether it was observed, measured or inferred.
 - **Fix:** what to change: the token to add, the class to rename, the block to rewrite.
 - **Recheck:** how to confirm it.

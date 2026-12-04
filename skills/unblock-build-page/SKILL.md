@@ -4,7 +4,7 @@ description: Builds or rebuilds a page of a WordPress site with Unblock, through
 license: MIT
 compatibility: Requires an MCP client connected to a WordPress site running Unblock 1.0 or later. A browser tool is optional: with one, the agent looks at the page once at phone and desktop widths; without one, the user reviews the draft.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Unblock build page

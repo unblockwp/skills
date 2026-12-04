@@ -76,8 +76,9 @@ WordPress -->
 - **Plugins approved:** <!-- each plugin the owner approved, by its WordPress.org slug; none other is
   installed -->
 - **Theme:** <!-- the Unblock theme, or the theme kept and why -->
-- **SEO plugin:** <!-- Yoast SEO, Rank Math, SEOPress, All in One SEO or none, the owner's choice;
-  with SEOPress or Rank Math, the step the owner takes -->
+- **SEO plugin:** <!-- Yoast SEO, Rank Math, SEOPress, All in One SEO, SureRank, The SEO Framework,
+  Slim SEO or none, the owner's choice; with SEOPress, Rank Math or SureRank, the step the owner
+  takes -->
 
 ## Success criteria
 

@@ -4,7 +4,7 @@ description: Reviews how a WordPress site built with Unblock can be found and un
 license: MIT
 compatibility: Requires an MCP client connected to a WordPress site running Unblock 1.0 or later; a read-only connection is enough. A browser tool or a web fetch tool is needed to read the head of each page, the robots file and the sitemap.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Unblock SEO audit
@@ -35,18 +35,21 @@ ability it does not list: run it through `execute-ability` with that name.
   robots, Open Graph, JSON-LD), `/robots.txt`, the XML sitemap (`/wp-sitemap.xml` with WordPress
   alone, the SEO plugin's own otherwise), and Lighthouse's SEO category when the tool runs it.
 - `unblock/get-seo`, through `execute-ability`: the SEO title and meta description a page was given,
-  as stored, with Yoast SEO, Rank Math, SEOPress or All in One SEO. For its robots, the plugin's own
-  abilities when it gives them: `rank-math/get-post-seo-meta`, `aioseo-posts/seo-data-get`,
-  `yoast-seo/get-post-seo-data` on a site in production, `seopress/get-post-title-description` once
-  the user exposed SEOPress's abilities. All in One SEO answers "Post not found" for a page it never
+  as stored, with Yoast SEO, Rank Math, SEOPress, All in One SEO, SureRank, The SEO Framework or Slim
+  SEO. For its robots, the plugin's own abilities when it gives them: `rank-math/get-post-seo-meta`,
+  `aioseo-posts/seo-data-get`, `yoast-seo/get-post-seo-data` on a site in production,
+  `seopress/get-post-title-description` once the user exposed SEOPress's abilities,
+  `surerank/get-post-seo` once the user turned on SureRank's MCP, `slim-seo/get-post-meta-tags`; with
+  The SEO Framework, the page's head. All in One SEO answers "Post not found" for a page it never
   saved: it holds nothing for it, and the page follows its post type's defaults. Not a fault of the
   page.
 
 Do not take an SEO plugin's content analysis or score for an Unblock page: they read the saved
 blocks, not the page. `rank-math/analyze-post-content` finds no words, Yoast's scores
 (`yoast-seo/get-seo-scores`) are the ones its editor saved, none for a page never opened there, and
-All in One SEO's TruSEO score (`aioseo-posts/list-truseo-score`) counts no words of Unblock blocks.
-Read the content with `unblock/get-rendered-html`.
+All in One SEO's TruSEO score (`aioseo-posts/list-truseo-score`) counts no words of Unblock blocks,
+and SureRank's checks (`surerank/get-post-seo-checks`) find no focus keyword in them. Read the
+content with `unblock/get-rendered-html`.
 
 ## Run the checklist
 
@@ -61,9 +64,9 @@ items go to the "needs a person" list.
 - More than one `h1` is valid HTML and not a search penalty. One `h1` per page is the rule of this
   site for accessibility and clarity, so report extra ones under accessibility, not as an SEO error.
 - Title and description lengths are guides for how they display, not limits.
-- With Yoast SEO, Rank Math, SEOPress or All in One SEO, a page with no description of its own gets
-  one from its fixed texts, never from its loops, its conditions or a text holding an expression: a
-  page built mostly from loops gets a thin one or none.
+- With Yoast SEO, Rank Math, SEOPress, All in One SEO, SureRank, The SEO Framework or Slim SEO, a
+  page with no description of its own gets one from its fixed texts, never from its loops, its
+  conditions or a text holding an expression: a page built mostly from loops gets a thin one or none.
 - Structured data must match what the page shows. Google stopped showing FAQ rich results on
   7 May 2026: FAQ markup no longer earns one.
 - Google does not use `llms.txt`.

@@ -4,7 +4,7 @@ description: Plans a WordPress site before anything is built with Unblock. It in
 license: MIT
 compatibility: Works best with an MCP client connected to a WordPress site running Unblock 1.0 or later, and with access to the project's files. Without files, the kit is given in the reply.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Unblock site brief
@@ -23,7 +23,8 @@ built until they confirm.
      starts each template id (`theme//slug`).
    - `unblock-get-css`: the tokens, if a design system exists.
    - `unblock/list-plugins`: the plugins installed, a field plugin among them (ACF, Pods, Meta Box,
-     JetEngine), and an SEO plugin (Yoast SEO, Rank Math, SEOPress, All in One SEO).
+     JetEngine), and an SEO plugin (Yoast SEO, Rank Math, SEOPress, All in One SEO, SureRank, The SEO
+     Framework, Slim SEO).
    - `unblock/list-post-types`, `unblock/list-taxonomies` and `unblock/list-field-groups`: the
      content model, each item with the field plugin keeping it.
    - `discover-abilities`: what the site's other plugins let you do (Meta Box's own abilities, or
@@ -129,8 +130,8 @@ Write a "Setup" section in `brief.md`: what must be in place before building, an
   field plugin: give the exact list (names, field types, choices).
 - Open to Unblock, in its privacy settings, a post type kept off the public site whose posts feed
   other pages (the shop's details, for example).
-- With Rank Math, run its setup wizard; with SEOPress, turn on its abilities for a page's social texts
-  (see "The SEO plugin").
+- With Rank Math, run its setup wizard; with SEOPress, turn on its abilities for a page's social
+  texts; with SureRank, turn on its MCP for its own abilities (see "The SEO plugin").
 - Anything outside WordPress: the domain, the email accounts, the hosting.
 
 **The theme.** On a new site, recommend the Unblock theme when the active theme is a default
@@ -139,10 +140,11 @@ design system and nothing in the theme has to be traced or overridden. Installin
 (downloaded from their Unblock account, uploaded under Appearance, Themes). Ask before the design
 system starts. When the user keeps their theme, note it in `brief.md`.
 
-**The SEO plugin.** Unblock works with Yoast SEO, Rank Math, SEOPress and All in One SEO. When the
-site has one, keep it. When it has none, ask the user which one to install, or none, with what each
-lets you do. The choice is theirs. With any of the four, you write each page's SEO title and meta
-description with `unblock/update-seo`, on a local site as on a live one. Beyond them:
+**The SEO plugin.** Unblock works with Yoast SEO, Rank Math, SEOPress, All in One SEO, SureRank, The
+SEO Framework and Slim SEO. When the site has one, keep it. When it has none, ask the user which one
+to install, or none, with what each lets you do. The choice is theirs. With any of them, you write
+each page's SEO title and meta description with `unblock/update-seo`, on a local site as on a live
+one. Beyond them:
 
 - **Yoast SEO:** its own abilities set who the site represents (an organization or a person), and on a
   site in production only, a page's social texts. Nothing to do on the site.
@@ -155,6 +157,13 @@ description with `unblock/update-seo`, on a local site as on a live one. Beyond 
   rules of robots.txt. Nothing to do on the site. On a page it never saved, such as one made over MCP,
   they answer "Post not found" until `unblock/update-seo` writes its title or description. Its
   analysis in the editor (TruSEO) finds no words on an Unblock page: its score says nothing of it.
+- **SureRank:** its own abilities read and set a page's SEO settings and the site-wide, sitemap and
+  robots.txt settings, for an administrator, once the user turns on, in SureRank, Tools, MCP, "Enable
+  MCP". Until then you see none of them. Its keyword check finds no keyword in Unblock blocks.
+- **The SEO Framework:** no abilities of its own. Nothing to do on the site.
+- **Slim SEO:** its own abilities read and set the meta tags of a page, a term, the home page and the
+  archives (social images, canonical, noindex among them), for an administrator. Nothing to do on the
+  site.
 - **None:** WordPress prints the page title, but no meta description and no social tags.
 
 Check with `discover-abilities` which abilities the site gives you. Record the choice in `brief.md`

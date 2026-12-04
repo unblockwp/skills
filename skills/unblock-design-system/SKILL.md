@@ -4,7 +4,7 @@ description: Creates or changes the design system of a WordPress site built with
 license: MIT
 compatibility: Requires an MCP client connected to a WordPress site running Unblock 1.0 or later. A browser tool is optional: the directions are rendered on a draft the user opens.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Unblock design system

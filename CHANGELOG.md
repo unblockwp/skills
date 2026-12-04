@@ -13,6 +13,17 @@
   Framework, Slim SEO's meta tags abilities). The SEO title and meta description are written with
   `unblock/update-seo` the same way with the seven, and the SEO audit never takes SureRank's keyword
   check of an Unblock page.
+- Components (synced patterns with props and slots): the sitemap lists as candidates the parts that
+  come back on several pages or several times on one, accepted with the brief; a page creates the
+  accepted ones first, then places them by their embed in its one write; a text changed on one
+  page goes through the component's values or slots, its pattern only when the user wants every
+  page changed; a list of posts stays a loop; a class written by an expression loads with
+  `scope:global`; the code audit flags such a part copied by hand, and allows `include` again; a
+  prompt turns a section into a component.
+- "Component" now means only these patterns: the audits name a section by its `data-unbk-name`.
+- The header and the footer get a link to a page once that page is published, and the brief's
+  confirmation never covers publishing a page.
+- Unblock 1.1 or later.
 
 ## 0.1.0 (2026-10-30)
 

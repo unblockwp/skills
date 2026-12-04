@@ -13,9 +13,9 @@ and adds the method on top.
 
 | Skill | Does |
 |-------|------|
-| [`unblock-site-brief`](skills/unblock-site-brief/SKILL.md) | Interviews the user and writes the project kit (brief, sitemap, voice, AGENTS.md), then waits for confirmation before anything is built |
+| [`unblock-site-brief`](skills/unblock-site-brief/SKILL.md) | Interviews the user and writes the project kit (brief, sitemap with the sections shared as components, voice, AGENTS.md), then waits for confirmation before anything is built |
 | [`unblock-design-system`](skills/unblock-design-system/SKILL.md) | Draws a visual direction from the site's subject, then writes the tokens, fonts and base styles every page shares |
-| [`unblock-build-page`](skills/unblock-build-page/SKILL.md) | Plans a page from its purpose, writes real copy, composes it in one pass on the design system, reviews it before writing, then checks it |
+| [`unblock-build-page`](skills/unblock-build-page/SKILL.md) | Plans a page from its purpose, writes real copy, composes it in one pass on the design system and the site's components, reviews it before writing, then checks it |
 | [`unblock-content`](skills/unblock-content/SKILL.md) | Writes and rewrites a page's text in the site's voice: headlines, body, buttons, forms, alt text, title and excerpt |
 | [`unblock-dynamic-data`](skills/unblock-dynamic-data/SKILL.md) | Connects pages and templates to WordPress data: post lists, custom fields, terms, pagination, empty states, blog and archive templates |
 
@@ -95,7 +95,7 @@ changes, the guide changes with it, and the skills stay right for every version.
 
 ## Requirements
 
-An MCP client connected to a WordPress site running Unblock 1.0 or later. A browser tool is
+An MCP client connected to a WordPress site running Unblock 1.1 or later. A browser tool is
 optional for design, and needed for the visual, keyboard and performance audits.
 
 ## License

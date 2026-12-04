@@ -2,7 +2,7 @@
 name: unblock-site-brief
 description: Plans a WordPress site before anything is built with Unblock. It interviews the user, reads what the site already has through the Unblock MCP tools, and writes the project kit (brief.md, sitemap.md, voice.md, AGENTS.md) that the design and page skills read, then waits for the user's confirmation. Use it at the start of a new site or a redesign, when the user describes a project, or when a page is requested and no brief exists.
 license: MIT
-compatibility: Works best with an MCP client connected to a WordPress site running Unblock 1.0 or later, and with access to the project's files. Without files, the kit is given in the reply.
+compatibility: Works best with an MCP client connected to a WordPress site running Unblock 1.1 or later, and with access to the project's files. Without files, the kit is given in the reply.
 metadata:
   version: "0.2.0"
 ---
@@ -22,6 +22,7 @@ built until they confirm.
    - `unblock-list-templates`: the templates and template parts of the active theme, whose name
      starts each template id (`theme//slug`).
    - `unblock-get-css`: the tokens, if a design system exists.
+   - `unblock/list-patterns`: the patterns and components the site already has.
    - `unblock/list-plugins`: the plugins installed, a field plugin among them (ACF, Pods, Meta Box,
      JetEngine), and an SEO plugin (Yoast SEO, Rank Math, SEOPress, All in One SEO, SureRank, The SEO
      Framework, Slim SEO).
@@ -99,6 +100,12 @@ lines per page in `sitemap.md`.
   redo).
 - **Shared parts:** the header and its navigation, the footer and its contents, the 404 page, search
   when the site needs it.
+- **Components:** a part that comes back with the same layout, on several pages (a call to
+  action, testimonials) or several times on one (a pricing card, a team member), can be a
+  component: a synced pattern placed with its own values each time (props: a title, a text) and its
+  own content (slots: the buttons). List each candidate with its props, its slots and its pages,
+  for the user to accept or not. The header and the footer stay template parts, and a list of
+  posts stays a loop.
 - **A small first version:** the pages the goal needs. The others go under "Later".
 - **Existing pages** from `unblock-list-posts`: keep, redo or remove each one, decided with the user.
 - **Dynamic content:** when a page lists items (posts, products, team members, events), name the
@@ -203,12 +210,15 @@ respect (logo, brand colors, fonts).
 Show a summary that fits on one screen: the goal, the audiences, the pages with their primary action,
 the setup steps left to the user, the assumptions and the open questions. Then ask, in one call of
 your client's tool for questions, the confirmation and every choice still open, each with its
-options: the SEO plugin, the imagery, whether to look for references. The user answers them all at
-once; update the files until they confirm.
+options: the SEO plugin, the imagery, the components, whether to look for references. The user
+answers them all at once; update the files until they confirm, each component marked accepted or
+refused in `sitemap.md`.
 
 Their confirmation also approves the setup the brief lists (the plugins to install, the pages to
-trash) and the header and footer built with the first page, which show on the site at once, as a
-template has no draft: do not ask for each again, and pass `live: true` where a tool asks for it.
+trash), the components the sitemap accepts, created before the first page that places one, and
+the header and footer built with the first page, which show on the site at once, as a template has
+no draft: do not ask for each again, and pass `live: true` where a tool asks for it. It never covers
+publishing a page, nor a link to a page not yet published: pages stay drafts until the user asks.
 
 This is the first of three stops in a new site: the brief, the art direction, the draft of the first
 page. Between them, decide with the defaults the skills give and say what you chose.
@@ -216,7 +226,7 @@ page. Between them, decide with the defaults the skills give and say what you ch
 Before the confirmation, do not create a page, write CSS, install a font or change a setting.
 
 After it, the next step is the design system (`unblock-design-system`), unless `unblock-get-css`
-shows one and the user wants to keep it.
+shows one and the user wants to keep it, then each page with `unblock-build-page`.
 
 ## Where the kit goes
 

@@ -2,7 +2,7 @@
 name: unblock-design-system
 description: Creates or changes the design system of a WordPress site built with Unblock, through the Unblock MCP tools. It draws a visual direction from the site's subject, then writes the design tokens in :root (colors, type, spacing, radius, shadows), the fonts and the base styles every page shares. Use it before the first page of a site is built, when the site's CSS has no tokens yet, or when the user asks for a new look, a palette, fonts or a style direction. Requires the Unblock MCP server.
 license: MIT
-compatibility: Requires an MCP client connected to a WordPress site running Unblock 1.0 or later. A browser tool is optional: the directions are rendered on a draft the user opens.
+compatibility: Requires an MCP client connected to a WordPress site running Unblock 1.1 or later. A browser tool is optional: the directions are rendered on a draft the user opens.
 metadata:
   version: "0.2.0"
 ---

@@ -23,6 +23,7 @@
 - **Footer:** <!-- its contents -->
 - **404:**
 - **Search:** <!-- needed or not -->
+- **Components:** <!-- sections several pages share: name, props, slots, pages; accepted or not -->
 
 ## Later
 

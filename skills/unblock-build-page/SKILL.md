@@ -2,7 +2,7 @@
 name: unblock-build-page
 description: Builds or rebuilds a page of a WordPress site with Unblock, through the Unblock MCP tools. It plans the page from its purpose, writes real copy, composes the whole page in one pass on the site's design tokens and existing components, reviews it before writing, checks the markup and accessibility, and looks at it once at phone and desktop widths when a browser tool is connected. Use it when the user asks for a new page (home, about, services, landing, contact) or to redo a page or a section. Requires the Unblock MCP server.
 license: MIT
-compatibility: Requires an MCP client connected to a WordPress site running Unblock 1.0 or later. A browser tool is optional: with one, the agent looks at the page once at phone and desktop widths; without one, the user reviews the draft.
+compatibility: Requires an MCP client connected to a WordPress site running Unblock 1.1 or later. A browser tool is optional: with one, the agent looks at the page once at phone and desktop widths; without one, the user reviews the draft.
 metadata:
   version: "0.2.0"
 ---
@@ -53,6 +53,8 @@ choices when it has one, after explaining the options in text. Ask open question
   it when the user asked for that change or agreed to it, never for one they did not ask for. Before
   a redesign, offer a draft copy (`unblock/copy-post`) or an editor session the user opens on the
   page.
+- **A component** (`{% embed %}` in the page) comes from its pattern: redoing the pattern changes
+  every page that places it. Ask first, or change only this page's values and slots.
 - **Who holds the `h1`:** `template.h1`, from `unblock-create-post` for a new page, or from
   `unblock-get-context` with `template: true` the first time you read an existing one. When the
   template prints the post title as the `h1`, the content starts at `h2` and the post title must be
@@ -62,7 +64,7 @@ choices when it has one, after explaining the options in text. Ask open question
 - The header and the footer belong to template parts (`template_id`, from `unblock-list-templates`).
   A template has no draft: a write to it shows at once. On a new site, build them with the first
   page and `live: true`, as the brief's confirmation approved. Otherwise change them only when the
-  user asks.
+  user asks. A link to a page goes in them once that page is published.
 
 ## 2. Plan the page
 
@@ -73,7 +75,7 @@ Wait for their agreement first only when they asked to see the plan, or when the
 - **Job:** the visitor this page is for, the question they arrive with, and the one action the page
   asks for. Every section serves that action.
 - **Sections:** usually 4 to 6, in order. For each one: its job in one sentence, its content, its
-  layout in a few words.
+  layout in a few words, or the component it places (the site's, or one `sitemap.md` accepts).
 - **Signature:** where the signature element of the design system appears. Once or twice on the page,
   not in every section.
 - **Images:** what each one shows, how it is cropped, and where it comes from (see "Images" in
@@ -139,9 +141,11 @@ CSS as a designer reads a mockup:
 
 ## 5. Build
 
-Compose the whole page in one `unblock-insert-blocks` call: every section, its HTML and all its CSS,
-the tokens the design needs included, as `unblock-get-instructions` asks for a new page. With
-`post_id`, pass the `content_hash` the write returns to the next one.
+First create, in one turn, the components `sitemap.md` accepts and the site lacks, each from its
+HTML with its props, its slots and its CSS (`unblock/create-pattern`). Then compose the whole page in
+one `unblock-insert-blocks` call: every section, its HTML and all its CSS, the tokens the design
+needs included, the components placed by their embed, as `unblock-get-instructions` asks for a new
+page. With `post_id`, pass the `content_hash` the write returns to the next one.
 
 **Look once, when you can.** With a browser tool, take one full-page screenshot at 390px and one at
 1440px, in the same turn, and fix what is broken: overflow, overlap, an image or a font that does
@@ -162,7 +166,7 @@ section by section only to redo one section.
 **CSS**
 
 - Every value from a token. When the design needs a value no token has, add a token by role (see
-  `unblock-get-instructions`), never a raw value in a component.
+  `unblock-get-instructions`), never a raw value in a selector.
 - Classes are site-wide: a rule you send replaces that selector's declarations on every page. Reuse
   a class `unblock-get-css` lists when it fits as it is. For a variation, add a modifier class;
   never resend a shared selector with changes for this page.
@@ -171,7 +175,8 @@ section by section only to redo one section.
 - A class you stop using keeps its rule stored. List it in your report and propose deleting it;
   delete it only once the user agrees, as `unblock-get-instructions` says.
 - A class that matches no block in the editor needs `/* unbk scope:global:next */` before its rule
-  to load on the page: a class added by a script, or a class used only inside a `{% if %}` branch.
+  to load on the page: a class added by a script, used only inside a `{% if %}` branch, or written
+  by an expression (`{{ featured ? 'card--featured' : '' }}`).
 - Lay out with grid and flex, sizes with `clamp()` and the tokens, breakpoints from
   `unblock-get-css`. Use CSS that is Baseline widely available.
 
